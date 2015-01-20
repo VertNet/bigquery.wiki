@@ -8,7 +8,7 @@ Select the following options:
 
 * Write Preference: Overwrite table
 * Results Size: Allow Large Results
-* Results Schema:Flatten Results
+* Results Schema: Flatten Results
 
 In the Select Destination Table dialog:
 * Project: vertnet-portal
@@ -186,3 +186,5 @@ nomenclaturalstatus,
 taxonremarks
 FROM [dumps.vertnet_latest] where class='Amphibia'
 ```
+
+When the vertnet_latest_amphibians table is complete, an export can be made to the vertnet-byclass bucket in Google Cloud Storage.
