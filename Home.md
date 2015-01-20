@@ -1,7 +1,19 @@
-Query to create a latest snapshot for VertNet Amphibians, make sure that the table vertnet_latest is a copy of the most recent dump (e.g., table full_20150120).
+To create a latest snapshot for VertNet Amphibians in BigQuery, make sure that the table vertnet_latest is a copy of the most recent dump (e.g., table full_20150120).
 
-In BigQuery, enter the following in the New Query text box.
+Delete the table vertnet_latest_amphibians. 
 
+Click on the Show Options button. 
+
+For Write Preference, select Overwrite table.
+
+For Results Size, select Allow Large Results.
+
+For Results Schems, select Flatten Results.
+
+
+In the Select Destination Table dialog, select vertnet-portal as the Project, dumps as the Dataset, vertnet_latest_amphibians as the Table ID. 
+
+Enter the following in the New Query text box and click on Run Query:
 ```
 SELECT 
 icode,
