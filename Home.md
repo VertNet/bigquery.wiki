@@ -1,4 +1,4 @@
-Query to create a snapshot for Amphibians:
+Query to create a latest snapshot for VertNet Amphibians, make sure that the table vertnet_latest is a copy of the most recent dump (e.g., table full_20150120).
 
 In BigQuery, enter the following in the New Query text box.
 
