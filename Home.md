@@ -4,14 +4,16 @@ Delete the table vertnet_latest_amphibians.
 
 Click on the Show Options button. 
 
-For Write Preference, select Overwrite table.
+Select the following options:
 
-For Results Size, select Allow Large Results.
+* Write Preference: Overwrite table
+* Results Size: Allow Large Results
+* Results Schema:Flatten Results
 
-For Results Schems, select Flatten Results.
-
-
-In the Select Destination Table dialog, select vertnet-portal as the Project, dumps as the Dataset, vertnet_latest_amphibians as the Table ID. 
+In the Select Destination Table dialog:
+* Project: vertnet-portal
+* Dataset: dumps
+* Table ID: vertnet_latest_amphibians
 
 Enter the following in the New Query text box and click on Run Query:
 ```
