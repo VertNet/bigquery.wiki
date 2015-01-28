@@ -1,1 +1,1 @@
-Welcome to the bigquery wiki!
+The script fullDump.py loads data harvested with https://github.com/VertNet/gulo into a single dated aggregate on BigQuery (e.g., under a table such as full_20150120). This snapshot is used as the basis for myriad current views of vertnet. See the wiki table of contents for pages describing the process to create subset tables and subset files for public accessibility.
