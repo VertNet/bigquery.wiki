@@ -219,4 +219,4 @@ class='SARCOPTERYGIAN' OR
 class='CEPHALOPODA'
 ```
 
-Click on the Save as Table button and save it with the name ```vertnet_latest_fishes```.
+Click on the Run Query button. When the query is complete (about 120s), click on the Save as Table button and save it with the name ```vertnet_latest_fishes```.
