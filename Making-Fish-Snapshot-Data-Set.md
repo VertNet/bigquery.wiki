@@ -189,20 +189,20 @@ taxonomicstatus,
 nomenclaturalstatus,
 taxonremarks
 FROM [dumps.vertnet_latest] 
-WHERE 
+WHERE
 class='Actinopterygii' OR
 class='Actinopteri' OR
 class='Chondrichthyes' OR
 class='Osteichthyes' OR
-class='Elasmobranchii' OR 
+class='Elasmobranchii' OR
 class='Cephalaspidomorphi' OR
 class='ACTINOPTERYGII' OR
 class='Chondrichthys' OR
-class='CHONDRICHTHYES'
+class='CHONDRICHTHYES' OR
 class='Placodermi' OR
 class='Pisces' OR
 class='Sarcopterygii' OR
-class='Holocephali' OR 
+class='Holocephali' OR
 class='DIPNOI' OR
 class='Myxini' OR
 class='Agnatha' OR
@@ -216,8 +216,7 @@ class='ACANTHODII' OR
 class='CROSSOPTERYGII' OR
 class='Cephalopoda' OR
 class='SARCOPTERYGIAN' OR
-class='CEPHALOPODA' 
-'
+class='CEPHALOPODA'
 ```
 
 Click on the Save as Table button and save it with the name ```vertnet_latest_fishes```.
