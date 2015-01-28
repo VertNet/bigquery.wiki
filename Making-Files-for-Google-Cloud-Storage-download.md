@@ -1,8 +1,10 @@
 This page describes the process for creating a subset snapshot file from the latest VertNet harvest for download from Google Cloud Storage. This example is to create a file for use by AmphibiaWeb. 
 
-Prerequisites: Make sure the table vertnet_latest_amphibians reflects the latest data from the most recent BigQuery fullDump (e.g., table full_20150120). See the page 'Making Snapshot Data Sets' (https://github.com/VertNet/bigquery/wiki/Making-Snapshot-Data-Sets).
+Prerequisites: Make sure the table vertnet_latest_amphibians reflects the latest data from the most recent BigQuery fullDump (e.g., table full_20150120). See the page 'Making Amphibian Snapshot Data Sets' (https://github.com/VertNet/bigquery/wiki/Making-Amphibian-Snapshot-Data-Set).
 
 To create a current copy of the data set for AmphibiaWeb, delete the table ```vertnet_latest_amphibiaweb```. 
+
+Select the table vertnet_latest_amphibians.
 
 Click on the Show Options button. 
 
