@@ -1,6 +1,6 @@
-This page describes the process for creating a subset snapshot file from the latest VertNet harvest for download from Google Cloud Storage. This example is to create a file of all "fishes" as defined on the page https://github.com/VertNet/bigquery/wiki/Make-Fish-Snapshot.
+This page describes the process for creating a subset snapshot file from the latest VertNet harvest for download from Google Cloud Storage. This example is to create a file of all "fishes" as defined on the page https://github.com/VertNet/bigquery/wiki/Make-Fish-Snapshot-Table.
 
-Prerequisites: Make sure the table vertnet_latest_fishes reflects the latest data from the most recent BigQuery fullDump (e.g., table full_20150120). See https://github.com/VertNet/bigquery/wiki/Make-Fish-Snapshot.
+Prerequisites: Make sure the table vertnet_latest_fishes reflects the latest data from the most recent BigQuery fullDump (e.g., table full_20150120). See https://github.com/VertNet/bigquery/wiki/Make-Fish-Snapshot-Table.
 
 To create a current copy of the data set of Fishes for download, delete the table ```vertnet_latest_fishes_ltd```. 
 
