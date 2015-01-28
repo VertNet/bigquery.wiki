@@ -1,4 +1,4 @@
-This page describes the process for creating a snapshot of the latest Fishes from VertNet. For an example of using such a snapshot to create a file downloadable from Google Cloud Storage, see the page 'Making Files for Google Cloud Storage download' (https://github.com/VertNet/bigquery/wiki/Making-Files-for-Google-Cloud-Storage-download).
+This page describes the process for creating a snapshot of the latest Fishes from VertNet. For an example of using such a snapshot to create a file downloadable from Google Cloud Storage, see the page https://github.com/VertNet/bigquery/wiki/Make-File-of-Fishes.
 
 To create a latest snapshot for VertNet Fishes in BigQuery, make sure that the table vertnet_latest is a copy of the most recent dump (e.g., table full_20150120).
 
