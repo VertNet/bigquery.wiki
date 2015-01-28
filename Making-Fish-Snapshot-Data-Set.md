@@ -4,6 +4,8 @@ To create a latest snapshot for VertNet Fishes in BigQuery, make sure that the t
 
 Delete the table vertnet_latest_fishes. 
 
+Select the vertnet_latest table.
+
 Click on the Show Options button. 
 
 Select the following options:
