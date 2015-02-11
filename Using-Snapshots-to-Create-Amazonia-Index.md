@@ -256,7 +256,7 @@ At this point we have a csv file with no header row. Now turn the csv file into 
 ```
 import csv
 with open('amazonia.tab', 'wb') as tabfile:
-    mywriter = csv.writer(tabfile, delimiter='\t', quoting=csv.QUOTE_NONE)
+    mywriter = csv.writer(tabfile, delimiter='\t', quotechar="", quoting=csv.QUOTE_NONE)
     with open('amazonia.csv', 'rb') as csvfile:
         myreader = csv.reader(csvfile, dialect='excel')
         for row in myreader:
