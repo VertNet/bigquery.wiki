@@ -280,3 +280,8 @@ http://indexer.vertnet-portal.appspot.com/index-gcs-path?gcs_path=vertnet-bigque
 
 Make sure the shard count is as big as the number of files in the folder vertnet-bigquery/vertnet-latest-amazonia-index2013. This one command loads all of the records for Amazonia that were in VertNet BigQuery. There may be other harvested resources that are not in the VertNet BigQuery snapshot, such as NYBG, that need to be indexed as well. This can be done normally using the same URL with the location of the NYBG harvest.
 
+You can monitor the progress of indexing at 
+
+```
+http://indexer.vertnet-portal.appspot.com/mapreduce/status
+```
