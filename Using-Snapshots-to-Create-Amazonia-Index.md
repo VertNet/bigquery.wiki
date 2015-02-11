@@ -1,0 +1,235 @@
+This page describes the process for using a BigQuery snapshot to create a thematic subset that can be indexed for a specialty portal. The example here is for the Dimensions of Amazonian Biodiversity Project (http://amazoniabiodiversity.vertnet-portal.appspot.com/).
+
+Prerequisites: A full dump table with name of the form full_yyyymmdd has been made in BigQuery using the fullDump.py script (see https://github.com/VertNet/bigquery/tree/master/fullDump). Optionally, a filtered snapshot can be made and used, such as 
+
+## Create vernet_latest_amazonia Table
+This step is unnecessary if the table vertnet_latest_amazonia is already populated with the latest full dump from the VertNet harvest.
+
+In the BigQuery console, select the full dump table to use as a source. Click on Query Table. The SQL statement should be something like ```SELECT * FROM [dumps.full_20150120] LIMIT 1000```. Remove the clause ```LIMIT 1000``` and add whatever filter creates the subset of interest. For example, for the Amazonian Diversity subset, use 
+
+```
+SELECT * 
+FROM [dumps.full_20150120]
+WHERE
+float(decimalLatitude)<13 and 
+float(decimalLatitude)>-23 and 
+float(decimalLongitude)<-34 and 
+float(decimalLongitude)>-82
+```
+
+Click on the Show Options button. Click on the Select Table button. Enter vertnet_latest_amazonia as the Table ID. Click on the OK button.
+
+Select Overwrite Table. Check Allow Large Results. Check Flatten Results. Select Interactive. 
+
+Click on the Run Query Button. When the job is finished running the table vertnet_latest_amazonia will contain the filtered contents of the source dump table.
+
+## Create Indexable Subset Table
+Prerequisites: The table vertnet_latest_amazonia is populated with the desired full dump from the VertNet harvest. If not, follow the step "Create vertnet_latest_amazonia Table".
+
+The purpose of this step is to create a file structure matching those created by harvesting with gulo. For now, the Amazonia Portal uses the gulo harvest structure used in VertNet in 2014 (see the gulo branch dwc2013 https://github.com/VertNet/gulo/tree/dwc2013).
+
+In the BigQuery console, select the vertnet_latest_amazonia table to use as a source. Click on Query Table. The SQL statement should be something like ```SELECT * FROM [dumps.vertnet_latest_amazonia] LIMIT 1000```. To create the file to use for Amazonian Biodiversity indexing in teh dwc2013 style, use 
+
+```
+SELECT 
+pubdate,
+url,
+eml,
+dwca,
+title,
+icode,
+"description" as description,
+contact,
+orgname,
+email,
+emlrights,
+"1" as count,
+citation,
+networks,
+"harvestid" as harvestid,
+id,
+acceptednameusage,
+acceptednameusageid,
+accessrights,
+associatedmedia,
+associatedoccurrences,
+associatedreferences,
+associatedsequences,
+associatedtaxa,
+basisofrecord,
+bed,
+behavior,
+bibliographiccitation,
+catalognumber,
+class,
+collectioncode,
+collectionid,
+continent,
+coordinateprecision,
+coordinateuncertaintyinmeters,
+country,
+countrycode,
+county,
+datageneralizations,
+datasetid,
+datasetname,
+dateidentified,
+day,
+decimallatitude,
+decimallongitude,
+disposition,
+dynamicproperties,
+earliestageorloweststage,
+earliesteonorlowesteonothem,
+earliestepochorlowestseries,
+earliesteraorlowesterathem,
+earliestperiodorlowestsystem,
+enddayofyear,
+establishmentmeans,
+eventdate,
+eventid,
+eventremarks,
+eventtime,
+family,
+fieldnotes,
+fieldnumber,
+footprintspatialfit,
+footprintsrs,
+footprintwkt,
+formation,
+geodeticdatum,
+geologicalcontextid,
+georeferencedby,
+georeferenceddate,
+georeferenceprotocol,
+georeferenceremarks,
+georeferencesources,
+georeferenceverificationstatus,
+group,
+habitat,
+higherclassification,
+highergeography,
+highergeographyid,
+highestbiostratigraphiczone,
+identificationid,
+identificationqualifier,
+identificationreferences,
+identificationremarks,
+identificationverificationstatus,
+identifiedby,
+individualcount,
+organismid as individualid,
+informationwithheld,
+infraspecificepithet,
+institutioncode,
+institutionid,
+island,
+islandgroup,
+kingdom,
+language,
+latestageorhigheststage,
+latesteonorhighesteonothem,
+latestepochorhighestseries,
+latesteraorhighesterathem,
+latestperiodorhighestsystem,
+lifestage,
+lithostratigraphicterms,
+locality,
+locationaccordingto,
+locationid,
+locationremarks,
+lowestbiostratigraphiczone,
+materialsampleid,
+maximumdepthinmeters,
+maximumdistanceabovesurfaceinmeters,
+maximumelevationinmeters,
+member,
+minimumdepthinmeters,
+minimumdistanceabovesurfaceinmeters,
+minimumelevationinmeters,
+modified,
+month,
+municipality,
+nameaccordingto,
+nameaccordingtoid,
+namepublishedin,
+namepublishedinid,
+namepublishedinyear,
+nomenclaturalcode,
+nomenclaturalstatus,
+occurrenceid,
+occurrenceremarks,
+occurrencestatus,
+order,
+originalnameusage,
+originalnameusageid,
+othercatalognumbers,
+ownerinstitutioncode,
+parentnameusage,
+parentnameusageid,
+phylum,
+pointradiusspatialfit,
+preparations,
+previousidentifications,
+recordedby,
+recordnumber,
+dumps.vertnet_latest_amazonia.references as dc_references,
+reproductivecondition,
+license as rights,
+rightsholder,
+samplingeffort,
+samplingprotocol,
+scientificname,
+scientificnameauthorship,
+scientificnameid,
+sex,
+specificepithet,
+startdayofyear,
+stateprovince,
+subgenus,
+taxonconceptid,
+taxonid,
+taxonomicstatus,
+taxonrank,
+taxonremarks,
+type,
+typestatus,
+verbatimcoordinates,
+verbatimcoordinatesystem,
+verbatimdepth,
+verbatimelevation,
+verbatimeventdate,
+verbatimlatitude,
+verbatimlocality,
+verbatimlongitude,
+verbatimsrs,
+verbatimtaxonrank,
+vernacularname,
+waterbody,
+year
+FROM [dumps.vertnet_latest_amazonia]
+```
+
+Click on the Show Options button. Click on the Select Table button. Enter vertnet_latest_amazonia_index2013 as the Table ID. Click on the OK button.
+
+Select Overwrite Table. Check Allow Large Results. Check Flatten Results. Select Interactive. 
+
+Click on the Run Query Button. When the job is finished running the table vertnet_latest_amazonia_index2013 will contain the filtered contents with the fields needed for gulo indexing.
+
+In the BigQuery console, put the mouse cursor over the vertnet_latest_amazonia_index2013 table. An icon will appear that allows you to open a menu. Open the menu and select Export table. Select CSV. Select GZIP. Enter exactly the following for the Google Cloud Storage URI:
+
+```
+gs://vertnet-bigquery/vertnet_latest_amazonia_index2013.csv.gz
+```
+
+This will generate a file in Google Cloud Storage that will have to be processed to strip the header row before indexing. To do so, download the file on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage. 
+
+```
+gsutil cp gs://vertnet-bigquery/vertnet_latest_amazonia_index2013.csv.gz .
+gunzip vertnet_latest_amazonia_index2013.csv.gz
+sed '1d' vertnet_latest_amazonia_index2013.csv > amazonia.csv
+split -l 10000 amazonia.csv amazonia_shard
+gsutil cp amazonia_shard* gs://vertnet-bigquery/ .
+
+```
+
