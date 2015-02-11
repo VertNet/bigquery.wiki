@@ -248,13 +248,19 @@ To clear the index for the Amazonian Biodiversity data store, make sure the inde
 #    max_doublings: 7
 ```
 
+Redeploy to the default application using
+
+```
+appcfg.py update .
+```
+
 Once enabled, the index can be set to be cleared by running the following URL:
 
 ```
-
+http://indexer.vertnet-portal.appspot.com/index-clean?namespace=index-2014-02-05a&index_name=dwc
 ```
 
-Alternately, if you know which resources must be cleared, you can do them one at a time using the 
+Alternately, if you know which resources must be cleared, you can do them one at a time using the following syntax: 
 
 ```
 http://indexer.vertnet-portal.appspot.com/index-delete-resource?resource=cas/cas-herpetology-herp&index_name=dwc&namespace=index-2014-02-05a
@@ -272,5 +278,5 @@ Once it has been cleared, load the index using the VertNet dwc-indexer (https://
 http://indexer.vertnet-portal.appspot.com/index-gcs-path?gcs_path=vertnet-bigquery/vertnet-latest-amazonia-index2013/*&shard_count=50&namespace=index-2014-02-05a&index_name=dwc
 ```
 
-Make sure the shard count is as big as the number of files in the folder vertnet-bigquery/vertnet-latest-amazonia-index2013. This one command loads all of the records for Amazonia that were in VertNet BigQuery. There may be other harvested resources, such as NYBG, that need to be indexed as well. This can be done normally using the same URL and the location of the NYBG harvest.
+Make sure the shard count is as big as the number of files in the folder vertnet-bigquery/vertnet-latest-amazonia-index2013. This one command loads all of the records for Amazonia that were in VertNet BigQuery. There may be other harvested resources that are not in the VertNet BigQuery snapshot, such as NYBG, that need to be indexed as well. This can be done normally using the same URL with the location of the NYBG harvest.
 
