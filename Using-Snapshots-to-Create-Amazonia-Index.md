@@ -249,7 +249,24 @@ This will generate a file in Google Cloud Storage that will have to be processed
 gsutil cp gs://vertnet-bigquery/vertnet_latest_amazonia_index2013.csv.gz .
 gunzip vertnet_latest_amazonia_index2013.csv.gz
 sed '1d' vertnet_latest_amazonia_index2013.csv > amazonia.csv
-split -l 10000 amazonia.csv amazonia_shard
+```
+
+At this point we have a csv file with no header row. Now turn the csv file into a tab-delimited file for indexing.
+
+```
+import csv
+with open('amazonia.tab', 'wb') as tabfile:
+    mywriter = csv.writer(tabfile, delimiter='\t', quoting=csv.QUOTE_NONE)
+    with open('amazonia.csv', 'rb') as csvfile:
+        myreader = csv.reader(csvfile, dialect='excel')
+        for row in myreader:
+            mywriter.writerow(row)
+```
+
+The output is the tab-delimited file amazonia.tab. Now split that into shards for indexing and put them on Google Cloud Storage.
+
+```
+split -l 10000 amazonia.tab amazonia_shard
 gsutil cp amazonia_shard* gs://vertnet-bigquery/vertnet-latest-amazonia-index2013
 ```
 
