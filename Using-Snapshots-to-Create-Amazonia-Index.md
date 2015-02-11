@@ -234,4 +234,43 @@ gsutil cp amazonia_shard* gs://vertnet-bigquery/vertnet-latest-amazonia-index201
 
 When finished, there should be a set of files on Google Cloud Storage at vertnet-bigquery/vertnet-latest-amazonia-index2013 ready for indexing. The Amazonian Biodiversity portal uses index-2014-02-05a. It is best to clear the index before loading the new data, as changes in contributing data sets may not necessarily result in record replacement in the index as they should (this happens if the constructed key changes as a result of changes in the underlying data). Since there are so many contributing resources it is easiest just to clear the whole index.
 
+To clear the index for the Amazonian Biodiversity data store, make sure the index_clean task queue is enabled (see https://appengine.google.com/queues?&app_id=s~vertnet-portal&version_id=indexer.381446997207858979). Normally it is disabled because it is so dangerous. To enable it, the application has to be re-deployed from the branch dwc2013 with the index_clean task enabled in the queue.yaml file where it otherwise is commented out:
+
+```
+# index-clean is dangerous - turn it on only if you really need to
+#- name: index-clean
+#  rate: 35/s
+#  retry_parameters:
+#    task_retry_limit: 7
+#    task_age_limit: 60m
+#    min_backoff_seconds: 30
+#    max_backoff_seconds: 960
+#    max_doublings: 7
+```
+
+Once enabled, the index can be set to be cleared by running the following URL:
+
+```
+
+```
+
+Alternately, if you know which resources must be cleared, you can do them one at a time using the 
+
+```
+http://indexer.vertnet-portal.appspot.com/index-delete-resource?resource=cas/cas-herpetology-herp&index_name=dwc&namespace=index-2014-02-05a
+```
+
+You can monitor progress of index cleaning or index resource deletion at the following URL:
+
+```
+https://appengine.google.com/logs?&app_id=s~vertnet-portal&version_id=indexer.381446997207858979
+```
+
+Once it has been cleared, load the index using the VertNet dwc-indexer (https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow). For the Amazonian Biodiversity portal, use the old-style indexer as captured in branch dwc2013 (https://github.com/VertNet/dwc-indexer/tree/dwc2013). This is the version of the application deployed at http://indexer.vertnet-portal.appspot.com/ as of 2015-02-10.
+
+```
+http://indexer.vertnet-portal.appspot.com/index-gcs-path?gcs_path=vertnet-bigquery/vertnet-latest-amazonia-index2013/*&shard_count=50&namespace=index-2014-02-05a&index_name=dwc
+```
+
+Make sure the shard count is as big as the number of files in the folder vertnet-bigquery/vertnet-latest-amazonia-index2013. This one command loads all of the records for Amazonia that were in VertNet BigQuery. There may be other harvested resources, such as NYBG, that need to be indexed as well. This can be done normally using the same URL and the location of the NYBG harvest.
 
