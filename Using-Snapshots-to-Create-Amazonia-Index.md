@@ -222,14 +222,16 @@ In the BigQuery console, put the mouse cursor over the vertnet_latest_amazonia_i
 gs://vertnet-bigquery/vertnet_latest_amazonia_index2013.csv.gz
 ```
 
-This will generate a file in Google Cloud Storage that will have to be processed to strip the header row before indexing. To do so, download the file on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage. 
+This will generate a file in Google Cloud Storage that will have to be processed to strip the header row and split the file into 10k records per file before indexing. To do so, download the file on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage. Then do the following steps.
 
 ```
 gsutil cp gs://vertnet-bigquery/vertnet_latest_amazonia_index2013.csv.gz .
 gunzip vertnet_latest_amazonia_index2013.csv.gz
 sed '1d' vertnet_latest_amazonia_index2013.csv > amazonia.csv
 split -l 10000 amazonia.csv amazonia_shard
-gsutil cp amazonia_shard* gs://vertnet-bigquery/ .
-
+gsutil cp amazonia_shard* gs://vertnet-bigquery/vertnet-latest-amazonia-index2013
 ```
+
+When finished, there should be a set of files on Google Cloud Storage at vertnet-bigquery/vertnet-latest-amazonia-index2013 ready for indexing. The Amazonian Biodiversity portal uses index-2014-02-05a. It is best to clear the index before loading the new data, as changes in contributing data sets may not necessarily result in record replacement in the index as they should (this happens if the constructed key changes as a result of changes in the underlying data). Since there are so many contributing resources it is easiest just to clear the whole index.
+
 
