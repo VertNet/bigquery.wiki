@@ -267,7 +267,7 @@ The output is the tab-delimited file amazonia.tab. Now split that into shards fo
 
 ```
 split -l 10000 amazonia.tab amazonia_shard
-gsutil cp amazonia_shard* gs://vertnet-bigquery/vertnet-latest-amazonia-index2013
+gsutil -m cp amazonia_shard* gs://vertnet-bigquery/vertnet-latest-amazonia-index2013
 ```
 
 When finished, there should be a set of files on Google Cloud Storage at vertnet-bigquery/vertnet-latest-amazonia-index2013 ready for indexing. The Amazonian Biodiversity portal uses index-2014-02-05a. It is best to clear the index before loading the new data, as changes in contributing data sets may not necessarily result in record replacement in the index as they should (this happens if the constructed key changes as a result of changes in the underlying data). Since there are so many contributing resources it is easiest just to clear the whole index.
