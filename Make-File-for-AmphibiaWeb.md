@@ -54,7 +54,8 @@ order,
 family,
 genus,
 specificepithet,
-scientificnameauthorship 
+scientificnameauthorship,
+dc_references
 FROM [dumps.vertnet_latest_amphibians]
 ```
 
