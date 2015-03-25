@@ -19,7 +19,7 @@ Prerequisites: The table vertnet_latest is populated with the desired full dump 
 In the BigQuery console, put the mouse cursor over the vertnet_latest table. An icon will appear that allows you to open a menu. Open the menu and select Export table. Select CSV. Select GZIP. Enter exactly the following for the Google Cloud Storage URI:
 
 ```
-gs://vertnet-byclass/vertnet_lastest.csv.gz*
+gs://vertnet-byclass/vertnet_latest.csv.gz*
 ```
 
 This will generate numerous shards of the complete latest VertNet dump on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
@@ -236,7 +236,7 @@ Prerequisites: The table vertnet_latest_amphibians is populated from the desired
 In the BigQuery console, put the mouse cursor over the vertnet_latest_amphibians table. An icon will appear that allows you to open a menu. Open the menu and select Export table. Select CSV. Select GZIP. Enter exactly the following for the Google Cloud Storage URI:
 
 ```
-gs://vertnet-byclass/vertnet_lastest_amphibians.csv.gz*
+gs://vertnet-byclass/vertnet_latest_amphibians.csv.gz*
 ```
 
 This will generate numerous shards of the latest VertNet amphibians on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_amphibians.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
@@ -476,7 +476,7 @@ Prerequisites: The table vertnet_latest_fishes is populated from the desired ful
 In the BigQuery console, put the mouse cursor over the vertnet_latest_fishes table. An icon will appear that allows you to open a menu. Open the menu and select Export table. Select CSV. Select GZIP. Enter exactly the following for the Google Cloud Storage URI:
 
 ```
-gs://vertnet-byclass/vertnet_lastest_fishes.csv.gz*
+gs://vertnet-byclass/vertnet_latest_fishes.csv.gz*
 ```
 
 This will generate numerous shards of the latest VertNet amphibians on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_fishes.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
@@ -689,7 +689,7 @@ Prerequisites: The table vertnet_latest_birds is populated from the desired full
 In the BigQuery console, put the mouse cursor over the vertnet_latest_birds table. An icon will appear that allows you to open a menu. Open the menu and select Export table. Select CSV. Select GZIP. Enter exactly the following for the Google Cloud Storage URI:
 
 ```
-gs://vertnet-byclass/vertnet_lastest_birds.csv.gz*
+gs://vertnet-byclass/vertnet_latest_birds.csv.gz*
 ```
 
 This will generate numerous shards of the latest VertNet birds on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_birds.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
@@ -902,7 +902,7 @@ Prerequisites: The table vertnet_latest_mammals is populated from the desired fu
 In the BigQuery console, put the mouse cursor over the vertnet_latest_mammals table. An icon will appear that allows you to open a menu. Open the menu and select Export table. Select CSV. Select GZIP. Enter exactly the following for the Google Cloud Storage URI:
 
 ```
-gs://vertnet-byclass/vertnet_lastest_mammals.csv.gz*
+gs://vertnet-byclass/vertnet_latest_mammals.csv.gz*
 ```
 
 This will generate numerous shards of the latest VertNet mammals on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_mammals.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
@@ -1115,7 +1115,7 @@ Prerequisites: The table vertnet_latest_reptiles is populated from the desired f
 In the BigQuery console, put the mouse cursor over the vertnet_latest_reptiles table. An icon will appear that allows you to open a menu. Open the menu and select Export table. Select CSV. Select GZIP. Enter exactly the following for the Google Cloud Storage URI:
 
 ```
-gs://vertnet-byclass/vertnet_lastest_reptiles.csv.gz*
+gs://vertnet-byclass/vertnet_latest_reptiles.csv.gz*
 ```
 
 This will generate numerous shards of the latest VertNet reptiles on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_reptiles.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
