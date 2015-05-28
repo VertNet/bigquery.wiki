@@ -2,6 +2,7 @@
 SELECT icode, basisofrecord, count(icode) as reps  FROM [dumps.vertnet_latest] group by icode, basisofrecord order by reps desc
 
 ### vn_latest_eventdate
+SELECT eventdate, count(icode) as reps  FROM [dumps.vertnet_latest] group by eventdate order by reps desc
 
 ### vn_latest_geography
 SELECT icode, continent, country, stateprovince, county, municipality, waterbody, islandgroup, island, count(icode) as reps FROM [dumps.vertnet_latest] group by icode, continent, country, stateprovince, county, municipality, waterbody, islandgroup, island order by reps desc
