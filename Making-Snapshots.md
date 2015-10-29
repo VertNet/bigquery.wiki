@@ -8,6 +8,8 @@ This step is unnecessary if the table vertnet_latest is already populated with t
 In the BigQuery console, select the full dump table to use as a source. A dropdown button appears next to the table name. Select Copy Table. Enter vertnet_latest as the Table ID. Click on the OK button. When the job is finished running the table vertnet_latest will contain the contents of the source dump table.
 
 ## Create VertNet Complete Snapshot File
+Note: We don't currently make a full VertNet data set.
+
 Prerequisites: The table vertnet_latest is populated with the desired full dump from the VertNet harvest. If not, follow the step "Create vertnet_latest Table".
 
 In the BigQuery console, put the mouse cursor over the vertnet_latest table. An icon will appear that allows you to open a menu. Open the menu and select Export table. Select CSV. Select GZIP. Enter exactly the following for the Google Cloud Storage URI:
