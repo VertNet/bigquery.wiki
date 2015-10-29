@@ -1,5 +1,7 @@
 This page describes the process for creating snapshots of VertNet. New snapshots should be made when a new full dump is created.
 
+Note: If the schema for the full dump changes and the change is to be propagated through the vertnet_latest table in BigQuery, then the SELECT statements in this document will have to be amended. If they are, notify AmphibiaWeb of the change, as they rely on the schema for their automated database update.
+
 Prerequisites: A full dump table with name of the form full_yyyymmdd has been made in BigQuery using the fullDump.py script (see https://github.com/VertNet/bigquery/tree/master/fullDump). 
 
 ## Create vertnet_latest Table
@@ -235,7 +237,7 @@ In the BigQuery console, put the mouse cursor over the vertnet_latest_amphibians
 gs://vertnet-byclass/vertnet_latest_amphibians.csv.gz*
 ```
 
-This will generate numerous shards of the latest VertNet amphibians on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_amphibians-GCS.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
+This will generate numerous shards of the latest VertNet amphibians on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, check the script ```process_vertnet_latest_amphibians-GCS.sh``` for the number of files to process and run the script on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
 
 ## Create Fishes Subset Table
 This step is unnecessary if the tables vertnet_latest_fishes is already populated from the latest full dump from the VertNet harvest. 
@@ -475,7 +477,7 @@ In the BigQuery console, put the mouse cursor over the vertnet_latest_fishes tab
 gs://vertnet-byclass/vertnet_latest_fishes.csv.gz*
 ```
 
-This will generate numerous shards of the latest VertNet amphibians on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_fishes-GCS.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
+This will generate numerous shards of the latest VertNet amphibians on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, check the script ```process_vertnet_latest_fishes-GCS.sh``` for the number of files to process and run the script on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
 
 ## Create Birds Subset Table
 This step is unnecessary if the tables vertnet_latest_birds is already populated from the latest full dump from the VertNet harvest. 
@@ -688,7 +690,7 @@ In the BigQuery console, put the mouse cursor over the vertnet_latest_birds tabl
 gs://vertnet-byclass/vertnet_latest_birds.csv.gz*
 ```
 
-This will generate numerous shards of the latest VertNet birds on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_birds-GCS.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
+This will generate numerous shards of the latest VertNet birds on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, check the script ```process_vertnet_latest_birds-GCS.sh``` for the number of files to process and run the script on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
 
 ## Create Mammals Subset Table
 This step is unnecessary if the tables vertnet_latest_mammals is already populated from the latest full dump from the VertNet harvest. 
@@ -901,7 +903,7 @@ In the BigQuery console, put the mouse cursor over the vertnet_latest_mammals ta
 gs://vertnet-byclass/vertnet_latest_mammals.csv.gz*
 ```
 
-This will generate numerous shards of the latest VertNet mammals on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_mammals-GCS.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
+This will generate numerous shards of the latest VertNet mammals on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, check the script ```process_vertnet_latest_mammals-GCS.sh``` for the number of files to process and run the script on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
 
 ## Create Reptiles Subset Table
 This step is unnecessary if the tables vertnet_latest_reptiles is already populated from the latest full dump from the VertNet harvest. 
@@ -1114,4 +1116,4 @@ In the BigQuery console, put the mouse cursor over the vertnet_latest_reptiles t
 gs://vertnet-byclass/vertnet_latest_reptiles.csv.gz*
 ```
 
-This will generate numerous shards of the latest VertNet reptiles on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, run the script ```process_vertnet_latest_reptiles-GCS.sh``` on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
+This will generate numerous shards of the latest VertNet reptiles on Google Cloud Storage. The job can be monitored in the BigQuery console by selecting Job History. When it is finished the shards on Google Cloud Storage will have to be processed to strip the header row from all but the first shard and concatenate them all into a single file. To do so, check the script ```process_vertnet_latest_reptiles-GCS.sh``` for the number of files to process and run the script on a machine that is configured with gsutil and authorized to access the VertNet Google Cloud Storage.
