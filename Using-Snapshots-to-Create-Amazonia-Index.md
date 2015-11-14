@@ -28,7 +28,7 @@ Prerequisites: The table vertnet_latest_amazonia is populated with the desired f
 
 The purpose of this step is to create a file structure matching those created by harvesting with gulo. For now, the Amazonia Portal uses the gulo harvest structure used in VertNet in 2014 (see the gulo branch dwc2013 https://github.com/VertNet/gulo/tree/dwc2013).
 
-In the BigQuery console, select the vertnet_latest_amazonia table to use as a source. Click on Query Table. The SQL statement should be something like ```SELECT * FROM [dumps.vertnet_latest_amazonia] LIMIT 1000```. To create the file to use for Amazonian Biodiversity indexing in teh dwc2013 style, use 
+In the BigQuery console, select the vertnet_latest_amazonia table to use as a source. Click on Query Table. The SQL statement should be something like ```SELECT * FROM [dumps.vertnet_latest_amazonia] LIMIT 1000```. To create the file to use for Amazonian Biodiversity indexing in the dwc2013 style, use 
 
 ```
 SELECT 
