@@ -1,6 +1,6 @@
 This page describes the process for using a BigQuery snapshot to create a thematic subset that can be indexed for a specialty portal. The example here is for the Dimensions of Amazonian Biodiversity Project (http://amazoniabiodiversity.vertnet-portal.appspot.com/).
 
-Prerequisites: A full dump table with name of the form full_yyyymmdd has been made in BigQuery using the fullDump.py script (see https://github.com/VertNet/bigquery/tree/master/fullDump). Optionally, a filtered snapshot can be made and used, such as 
+Prerequisites: A full dump table with name of the form full_yyyymmdd has been made in BigQuery using the fullDump.py script (see https://github.com/VertNet/bigquery/tree/master/fullDump).
 
 ## Create vernet_latest_amazonia Table
 This step is unnecessary if the table vertnet_latest_amazonia is already populated with the latest full dump from the VertNet harvest.
