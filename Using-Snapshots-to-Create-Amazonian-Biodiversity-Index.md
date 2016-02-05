@@ -5,16 +5,104 @@ Prerequisites: A full dump table with name of the form full_yyyymmdd has been ma
 ## Create vernet_latest_amazonia Table
 This step is unnecessary if the table vertnet_latest_amazonia is already populated with the latest full dump from the VertNet harvest.
 
-In the BigQuery console, select the full dump table to use as a source. Click on Query Table. The SQL statement should be something like ```SELECT * FROM [dumps.full_20150120] LIMIT 1000```. Remove the clause ```LIMIT 1000``` and add whatever filter creates the subset of interest. For example, for the Amazonian Diversity subset, use 
+In the BigQuery console, select the full dump table to use as a source. Click on Query Table. The SQL statement should be something like ```SELECT * FROM [dumps.vertnet_latest] LIMIT 1000```. Remove the clause ```LIMIT 1000``` and add whatever filter creates the subset of interest. For example, for the bounding box version of the Amazonian Diversity subset, use 
 
 ```
 SELECT * 
-FROM [dumps.full_20150120]
+FROM [dumps.vertnet_latest]
 WHERE
 float(decimalLatitude)<13 and 
 float(decimalLatitude)>-23 and 
 float(decimalLongitude)<-34 and 
 float(decimalLongitude)>-82
+```
+
+For the version of the Amazonian Biodiversity portal based on first-level administrative areas that contain the Amazon Biome.
+
+```
+SELECT * 
+FROM [dumps.vertnet_latest]
+WHERE
+(
+lower(country)='bolivia' and
+(
+lower(stateprovince) like '%beni%' or 
+lower(stateprovince) like '%cochabamba%' or
+lower(stateprovince) like '%la paz%' or 
+lower(stateprovince) like '%pando%' or
+lower(stateprovince) like '%santa cruz%'
+)
+)
+or
+(
+(lower(country)='brasil' or lower(country)='brazil')) and
+(
+lower(stateprovince) like '%acre%' or
+lower(stateprovince) like 'amap%' or
+lower(stateprovince) like 'amazon%' or
+lower(stateprovince) like 'maranh%' or
+(lower(stateprovince) like '%mato grosso%' and lower(stateprovince) not like '%sul%') or 
+(lower(stateprovince) like '%par%' and lower(stateprovince) not like '%paran%' and lower(stateprovince) not like '%ba%' and lower(stateprovince) not like '%ica%') or  
+lower(stateprovince) like '%rond%' or 
+lower(stateprovince) like '%roraima%' or
+lower(stateprovince) like '%santa cat%' or
+lower(stateprovince) like '%tocantins%'
+)
+)
+or
+(
+lower(country)='colombia' and
+(
+lower(stateprovince) like '%amazon%' or
+lower(stateprovince) like '%caquet%' or
+(lower(stateprovince) like '%cauca%' and lower(stateprovince) not like '%valle%') or
+lower(stateprovince) like '%caquet%' or
+lower(stateprovince) like '%guain%' or
+lower(stateprovince) like '%guaviare%' or
+lower(stateprovince) like '%meta%' or
+lower(stateprovince) like '%nari%' or 
+lower(stateprovince) like '%putumayo%' or 
+lower(stateprovince) like '%vaup%' or 
+lower(stateprovince) like '%vichada%'
+)
+or
+(
+lower(country)='ecuador' and
+(
+lower(stateprovince) like '%morona%' or 
+lower(stateprovince) like '%napo%' or 
+lower(stateprovince) like '%orellana%' or 
+lower(stateprovince) like '%pastaza%' or 
+lower(stateprovince) like '%sucumb%'
+)
+or 
+lower(country) like '%guiana%' or 
+lower(country) like '%guyana%' or
+(
+lower(country) like 'per%' and
+(
+lower(stateprovince) like 'amazon%' or
+lower(stateprovince) like 'ayacucho%' or
+lower(stateprovince) like '%cu%co%' or
+lower(stateprovince) like 'huancavelica%' or
+lower(stateprovince) like '%jun%' or
+lower(stateprovince) like '%lor%' or
+lower(stateprovince) like '%madre%' or
+lower(stateprovince) like '%pasco%' or
+lower(stateprovince) like '%puno%' or
+lower(stateprovince) like '%san mart%' or
+lower(stateprovince) like '%ucayal%' or
+)
+or
+lower(country) like 'surinam%' or 
+lower(country) like 'venez%' and
+( 
+lower(stateprovince) like '%amazon%' or
+lower(stateprovince) like '%anzo%' or
+lower(stateprovince) like '%bol%v%' or
+lower(stateprovince) like '%amac%' or
+lower(stateprovince) like '%mon%'
+)
 ```
 
 Click on the Show Options button. Click on the Select Table button. Enter vertnet_latest_amazonia as the Table ID. Click on the OK button.
