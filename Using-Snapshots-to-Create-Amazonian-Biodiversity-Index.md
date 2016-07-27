@@ -1,3 +1,5 @@
+NOTE: This code base has been deprecated in favor of https://github.com/VertNet/post-harvest-processor.
+
 This page describes the process for using a BigQuery snapshot to create a thematic subset that can be indexed for a specialty portal. The example here is for the Dimensions of Amazonian Biodiversity Project (http://amazoniabiodiversity.vertnet-portal.appspot.com/).
 
 Prerequisites: A full dump table with name of the form full_yyyymmdd has been made in BigQuery using the fullDump.py script (see https://github.com/VertNet/bigquery/tree/master/fullDump).
