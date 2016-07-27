@@ -1,3 +1,5 @@
+NOTE: This code base has been deprecated in favor of https://github.com/VertNet/post-harvest-processor.
+
 ### vn_latest_basisofrecord
 SELECT icode, basisofrecord, count(icode) as reps  FROM [dumps.vertnet_latest] group by icode, basisofrecord order by reps desc
 
