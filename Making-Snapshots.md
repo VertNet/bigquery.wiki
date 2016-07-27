@@ -1,3 +1,5 @@
+NOTE: This code base has been deprecated in favor of https://github.com/VertNet/post-harvest-processor.
+
 This page describes the process for creating snapshots of VertNet. New snapshots should be made when a new full dump is created.
 
 Note: If the schema for the full dump changes and the change is to be propagated through the vertnet_latest table in BigQuery, then the SELECT statements in this document will have to be amended. If they are, notify AmphibiaWeb of the change, as they rely on the schema for their automated database update.
